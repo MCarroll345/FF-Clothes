@@ -1,19 +1,25 @@
 variable "name" {
   description = "The name to use for all resources created by this module"
   type        = string
-  default     = "ff-recom-kube"
+  default     = "ff-clothes-kube"
+}
+
+variable "repo" {
+  description = "The name to use for all resources created by this module"
+  type        = string
+  default     = "clothes"
 }
 
 variable "image" {
   description = "The Docker image to run"
   type        = string
-  default     = "mcarroll321/ff-recom"
+  default     = "mcarroll321/ff-clothes"
 }
 
 variable "container_port" {
   description = "The port the Docker image listens on"
   type        = number
-  default     = 8000
+  default     = 8001
 }
 
 variable "replicas" {

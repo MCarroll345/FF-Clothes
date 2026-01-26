@@ -42,9 +42,9 @@ provider "kubernetes" {
 
 resource "kubernetes_deployment" "nginx" {
   metadata {
-    name = "ffrecomapp"
+    name = "ff${var.repo}app"
     labels = {
-      App = "FF-recom-app"
+      App = "FF-${var.repo}-app"
     }
   }
 
@@ -52,22 +52,22 @@ resource "kubernetes_deployment" "nginx" {
     replicas = 2
     selector {
       match_labels = {
-        App = "FF-recom-app"
+        App = "FF-${var.repo}-app"
       }
     }
     template {
       metadata {
         labels = {
-          App = "FF-recom-app"
+          App = "FF-${var.repo}-app"
         }
       }
       spec {
         container {
-          image = "mcarroll321/ff-recom"
-          name  = "ffrecomcontainer"
+          image = var.image
+          name  = "ff${var.repo}container"
 
           port {
-            container_port = 8000
+            container_port = var.container_port
           }
 
           resources {
@@ -88,15 +88,15 @@ resource "kubernetes_deployment" "nginx" {
 
 resource "kubernetes_service" "nginx" {
   metadata {
-    name = "ffrecomservice"
+    name = "ff${var.repo}service"
   }
   spec {
     selector = {
       App = kubernetes_deployment.nginx.spec.0.template.0.metadata[0].labels.App
     }
     port {
-      port        = 8000
-      target_port = 8000
+      port        = var.container_port
+      target_port = var.container_port
     }
 
     type = "LoadBalancer"
