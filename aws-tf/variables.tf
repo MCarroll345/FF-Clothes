@@ -1,7 +1,7 @@
 variable "name" {
   description = "The name to use for the EKS cluster"
   type        = string
-  default     = "FF-recom"
+  default     = "FF-clothes"
 }
 
 variable "min_size" {
