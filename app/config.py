@@ -4,7 +4,7 @@ from pymongo.server_api import ServerApi
 
 config = dotenv_values(".env")
 
-client = MongoClient("mongodb+srv://MCarroll123:eebee261202@fitfinder.uzlpzrs.mongodb.net/?retryWrites=true&w=majority&appName=FitFinder", server_api=ServerApi('1'))
+client = MongoClient(os.getenv("MONGO_URI"), server_api=ServerApi('1'))
 db = client.clothes
 shirts_db = db["shirts"]
 dress_db = db["dress"]

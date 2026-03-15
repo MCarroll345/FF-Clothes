@@ -1,13 +1,13 @@
 variable "name" {
   description = "The name to use for all resources created by this module"
   type        = string
-  default     = "ff-clothes-kube"
+  default     = "FF-clothes"
 }
 
-variable "repo" {
+variable "smallname" {
   description = "The name to use for all resources created by this module"
   type        = string
-  default     = "clothes"
+  default     = "ffclothes"
 }
 
 variable "image" {
