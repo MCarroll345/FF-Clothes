@@ -14,7 +14,3 @@ output "cluster_name" {
   value = data.aws_eks_cluster.cluster.name
 }
 
-output "keda_iam_role_arn" {
-  value = aws_iam_role.keda_operator.arn
-}
-
